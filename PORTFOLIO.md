@@ -1,8 +1,17 @@
 # Engineering portfolio
 
-**Dareen Esleem · AI automation and Python development**
+**Dareen Esleem · Python & AI Engineer**
 
 [Profile](https://github.com/engdareenbassamesleem) · [Interactive portfolio](https://engdareenbassamesleem.github.io/Dareen-OS/) · [Contact](mailto:dareen1872001@gmail.com)
+
+## Choose a code sample
+
+| Focus | Behavior to check | Test to read |
+| --- | --- | --- |
+| Python APIs | Polling twice creates one incident. | [Repeated sync](https://github.com/engdareenbassamesleem/flowmedic-ai/blob/main/tests/test_monitoring.py#L48) |
+| Error handling | A timeout can trigger a retry. An authentication error stops it. | [Retry policy](https://github.com/engdareenbassamesleem/flowmedic-ai/blob/main/tests/test_monitoring.py#L129) |
+| AI retrieval | A matching passage carries its page into the prompt. A weak match returns no sources. | [Retrieval decisions](https://github.com/engdareenbassamesleem/ragsource/blob/main/tests/test_service.py#L35) |
+| Search ranking | Repeating a word in a query should leave the score unchanged. | [BM25 scoring](https://github.com/engdareenbassamesleem/AI-Chatbot-WebApp/blob/main/tests/test_retrieval.py#L27) |
 
 ## 1. Workflow reliability · [FlowMedic AI](https://github.com/engdareenbassamesleem/flowmedic-ai)
 
@@ -19,6 +28,12 @@ The [repeat-sync test](https://github.com/engdareenbassamesleem/flowmedic-ai/blo
 [Ingestion](https://github.com/engdareenbassamesleem/ragsource/blob/main/src/ragsource/ingestion.py) preserves the document and page. The [question service](https://github.com/engdareenbassamesleem/ragsource/blob/main/src/ragsource/service.py) filters ranked passages by similarity before calling the generator. When all scores fall below the threshold, the service returns an empty source list.
 
 The [offline tests](https://github.com/engdareenbassamesleem/ragsource/blob/main/tests/test_service.py) cover both a page-level match and an unrelated query. Matching a passage does not verify every claim in a generated answer. For an alternative approach with a fixed set of answers, see SourceDesk below.
+
+### Choosing between semantic search and BM25
+
+For long PDFs, RAGSource can retrieve passages even when the question uses different wording. A similarity threshold controls which passages reach the generator. Setting it too high can discard useful context, while setting it too low can admit unrelated text. The offline tests use a deterministic embedder to isolate the retrieval logic. Measuring answer quality would require a separate set of representative questions and expected sources.
+
+For a curated support FAQ, SourceDesk keeps the approved wording intact. BM25 makes matches easy to inspect, but a paraphrase with no shared terms can miss the right entry. The [Arabic example](https://github.com/engdareenbassamesleem/AI-Chatbot-WebApp/blob/main/tests/test_retrieval.py#L23) checks Unicode matching. It does not measure dialect coverage.
 
 ## 3. Conversational intake · [Dentivo AI](https://github.com/engdareenbassamesleem/dentivo-ai)
 
