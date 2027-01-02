@@ -1,13 +1,20 @@
 # Dareen Esleem
-**Python & AI Engineer** · Backend development, information retrieval and workflow automation
+**Python & AI Engineer** · Machine learning, information retrieval and backend development
 
 [Engineering portfolio](https://github.com/engdareenbassamesleem/engdareenbassamesleem/blob/main/PORTFOLIO.md) · [Interactive portfolio](https://engdareenbassamesleem.github.io/Dareen-OS/) · [LinkedIn](https://www.linkedin.com/in/dareenesleem2001/) · [Email](mailto:dareen1872001@gmail.com)
 
-I build Python services that help people trace an AI answer back to a document or a failed automation back to a specific run. I’m pursuing a master’s in mathematics at the Islamic University of Gaza, and I’m particularly interested in how search systems decide which results to trust.
+I’m pursuing a master’s in mathematics at the Islamic University of Gaza. I use Python to study how classifiers behave under noise, build search tools that cite their sources and investigate failures in automated workflows.
 
 Based in Gaza, Palestine · Open to remote Python and AI engineering roles, paid internships and freelance work.
 
 ## Selected engineering projects
+
+### [DigitShift](https://github.com/engdareenbassamesleem/digitshift) · Machine learning and uncertainty
+`Python` `scikit-learn` `NumPy` `Split conformal prediction`
+
+How confident is a classifier when it misreads a handwritten digit? I compared four models across six noise levels. At σ = 0.30, the neural network averaged **99.15% confidence** but classified only **84.18%** of the 297 test images correctly. A second experiment explores how recalibrating on noisy examples changes prediction set coverage.
+
+[Experiment](https://github.com/engdareenbassamesleem/digitshift/blob/main/experiment.py) · [Error gallery](https://github.com/engdareenbassamesleem/digitshift/blob/main/results/benchmark.png) · [Model comparison](https://github.com/engdareenbassamesleem/digitshift#model-comparison)
 
 ### [FlowMedic AI](https://github.com/engdareenbassamesleem/flowmedic-ai) · Python backend
 `FastAPI` `SQLAlchemy` `SQLite` `n8n`
@@ -32,8 +39,8 @@ An offline FAQ search tool that shows the original answer, its source and the wo
 
 ## More work
 
-- [Resume Evidence](https://github.com/engdareenbassamesleem/ai-resume-analyzer) links each recognized skill to the résumé line that mentions it.
 - [Dentivo AI](https://github.com/engdareenbassamesleem/dentivo-ai) uses React, TypeScript and Gemini to collect appointment requests for clinic staff to review.
+- [Dareen OS](https://github.com/engdareenbassamesleem/Dareen-OS) presents my engineering case studies alongside an interactive 3D studio built with React and Three.js.
 
 I use AI-assisted development tools alongside code review and testing. My [engineering notes](https://github.com/engdareenbassamesleem/engdareenbassamesleem/blob/main/PORTFOLIO.md) cover design decisions, test cases and limitations.
 
